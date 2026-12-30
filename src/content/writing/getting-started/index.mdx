@@ -1,0 +1,69 @@
+---
+title: Getting Started with Your Engineering Portfolio
+description: "Customize the homepage, write a project case study and publish your first article."
+author: Alex Morgan
+draft: false
+pubDate: "2026-01-15"
+tags: [Astro, Portfolio]
+---
+
+import PullQuote from "../../../components/common/PullQuote.astro";
+import ThemeImage from "../../../components/common/ThemeImage.astro";
+import light from "./assets/architecture.light.svg";
+import dark from "./assets/architecture.dark.svg";
+
+Start with one project you can explain in a few sentences. Imagine a reader opening your portfolio between meetings. What should they remember about the decision you made?
+
+## Find the right file
+
+<ThemeImage
+  light={light}
+  dark={dark}
+  alt="Site configuration supplies identity and Markdown supplies content. Astro pages and components combine both to render the portfolio."
+  caption="Follow each input to the page that displays it."
+/>
+
+| To change | Edit |
+| --- | --- |
+| Name, initials, links and default description | `src/config/site.ts` |
+| Biography and timeline | `src/content/about.md` |
+| Research introduction and interests | `src/content/research.md` |
+| Individual publications | Files under `src/content/research/` |
+
+Replace the fictional Alex Morgan profile before sharing the site. Set your initials separately from your name. Leave the links array empty until you have a destination to share.
+
+## Explain one engineering decision
+
+Create a Markdown file under `src/content/projects/`. Start with a short description and use the body to explain your reasoning.
+
+1. Describe a constraint a user would notice.
+2. Explain how it affected your implementation.
+3. Give the reader a way to check the result.
+
+<PullQuote>
+  A useful project description tells the reader what would break if you reversed a design decision.
+</PullQuote>
+
+For a short entry, put your explanation in `approach` and leave the body empty. When you add body prose, it takes precedence.
+
+## Publish a note
+
+Create `src/content/writing/first-note/index.mdx`. Put the frontmatter at the very top of the file.
+
+```yaml
+---
+title: "What I learned from testing offline"
+draft: true
+---
+```
+
+Write below the closing line. Run `npm run dev` and open the Writing page to preview your draft.
+
+When the note is ready, add a publication date and change the draft flag. Prefer a quoted ISO date in `YYYY-MM-DD` format.
+
+```yaml
+draft: false
+pubDate: "2026-02-12"
+```
+
+A future date affects sorting only. Keep the draft flag enabled until you want readers to see the article.

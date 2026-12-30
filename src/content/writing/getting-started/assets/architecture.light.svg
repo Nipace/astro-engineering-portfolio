@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="332" viewBox="0 0 720 332">
+  <title>Inputs to the portfolio presentation</title>
+  <rect width="720" height="332" rx="18" fill="#fafaf8"/>
+  <g fill="#e5efe7" stroke="#35664e" stroke-width="2">
+    <rect x="24" y="28" width="316" height="104" rx="12"/>
+    <rect x="380" y="28" width="316" height="104" rx="12"/>
+    <rect x="144" y="210" width="432" height="98" rx="12"/>
+  </g>
+  <path d="M182 132v36h356v-36M360 168v37m-10-10 10 10 10-10" stroke="#35664e" stroke-width="3" fill="none"/>
+  <g font-family="system-ui, sans-serif" text-anchor="middle">
+    <g fill="#222c28" font-size="27" font-weight="600">
+      <text x="182" y="73">Configuration</text>
+      <text x="538" y="73">Content</text>
+      <text x="360" y="252">Presentation</text>
+    </g>
+    <g fill="#35664e" font-size="22">
+      <text x="182" y="106">site.ts</text>
+      <text x="538" y="106">Markdown + MDX</text>
+      <text x="360" y="285">Astro pages + components</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,10 @@
+---
+import ContentDetail from "../../components/common/ContentDetail.astro";
+import { detailPaths } from "../../config/content";
+
+export function getStaticPaths() {
+  return detailPaths("writing");
+}
+---
+
+<ContentDetail {...Astro.props} />

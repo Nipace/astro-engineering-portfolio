@@ -1,0 +1,92 @@
+---
+import { visibleEntries } from "../config/content";
+import { getEntry } from "astro:content";
+import PageLayout from "../layouts/PageLayout.astro";
+
+const profile = await getEntry("researchProfile", "research");
+if (!profile) {
+  throw new Error("Expected src/content/research.md with entry ID 'research'. Check the file and its slug.");
+}
+
+const { research, thesis, interests } = profile.data;
+const publications = await visibleEntries("research");
+---
+
+<PageLayout title="Research & Publications" wide>
+  {research && <p class="max-w-3xl leading-7 text-muted">{research}</p>}
+
+  <section aria-labelledby="publications" class="mt-12">
+    <h2 id="publications" class="mb-6">
+      Publications
+    </h2>
+    {publications.length === 0 && (
+      <p class="text-muted">No publications are listed yet.</p>
+    )}
+    <ul class="space-y-8">
+      {publications.map(({ entry, unpublished }) => {
+        // const preview = import.meta.env.DEV && unpublished ? publicationPreviews[entry.id] : undefined;
+        const { title, authors, venue, year, status, publicationNote, doi, url } = entry.data;
+        const event = [status, venue].filter(Boolean).join(" at ");
+        const citation = [event, year].filter(Boolean).join(" ");
+        const metadata = [citation, publicationNote].filter(Boolean).join(" · ");
+        return (
+          <li class="space-y-2 border-l-2 border-accent pl-5">
+            <p class="leading-7">
+              {authors && authors.length > 0 && (
+                <>
+                  <strong>{authors.join(", ")}</strong> —{" "}
+                </>
+              )}
+              {title}
+            </p>
+            {(unpublished || metadata) && (
+              <p class="font-mono text-sm text-accent">
+                {unpublished && <strong class="mr-3">Draft</strong>}
+                {metadata}
+              </p>
+            )}
+            {(doi || url) && (
+              <div class="flex flex-wrap gap-x-5 text-sm text-accent">
+                {doi && (
+                  <a
+                    class="underline underline-offset-4"
+                    href={
+                      doi.toLowerCase().startsWith("https://")
+                        ? doi
+                        : `https://doi.org/${doi}`
+                    }
+                  >
+                    DOI
+                  </a>
+                )}
+                {url && (
+                  <a class="underline underline-offset-4" href={url}>
+                    Publication
+                  </a>
+                )}
+              </div>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+
+  {thesis && (
+    <section class="mt-14">
+      <h2 class="mb-5">{thesis.heading}</h2>
+      <h3 class="text-xl">{thesis.title}</h3>
+      <p class="mt-2 max-w-3xl leading-7 text-muted">{thesis.description}</p>
+    </section>
+  )}
+  {interests.length > 0 && (
+    <section class="mt-14">
+      <h2 class="mb-5">Research interests</h2>
+      <ul class="list-disc space-y-2 pl-5 text-muted marker:text-accent">
+        {interests.map((interest) => (
+          <li>{interest}</li>
+        ))}
+      </ul>
+    </section>
+  )}
+</PageLayout>

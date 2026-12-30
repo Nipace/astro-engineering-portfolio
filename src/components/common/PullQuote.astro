@@ -1,0 +1,21 @@
+<div class="pull-quote my-10 text-foreground sm:my-14">
+  <span aria-hidden="true" class="block h-10 text-7xl leading-none text-accent">“</span>
+  <div class="quote-text text-[clamp(1.3125rem,1rem+1.25vw,1.75rem)] leading-[1.5] italic">
+    <slot />
+  </div>
+  <span aria-hidden="true" class="mt-5 block h-0.5 w-12 bg-accent"></span>
+</div>
+
+<style>
+  .pull-quote {
+    font-family: Georgia, "Times New Roman", serif;
+  }
+
+  .pull-quote .quote-text :global(p:first-child) {
+    margin-top: 0;
+  }
+
+  .pull-quote .quote-text :global(p:last-child) {
+    margin-bottom: 0;
+  }
+</style>

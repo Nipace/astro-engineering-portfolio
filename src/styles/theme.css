@@ -1,0 +1,22 @@
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --site-background: #F8F9F6;
+  --site-surface: #EFF1EC;
+  --site-border: #D8DDD4;
+  --site-text: #202420;
+  --site-text-muted: #626960;
+  --site-accent: #506B43;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --site-background: #101012;
+  --site-surface: #19191D;
+  --site-border: #303035;
+  --site-text: #F1F1F1;
+  --site-text-muted: #A1A1AA;
+  --site-accent: #B7C9A8;
+}

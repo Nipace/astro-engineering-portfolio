@@ -1,0 +1,34 @@
+---
+import { site } from "../../config/site";
+import { navigationItems } from "../../config/navigation";
+import ThemeSwitcher from "../theme/ThemeSwitcher.astro";
+
+interface Props {
+  showNavigation?: boolean;
+}
+
+const { showNavigation = false } = Astro.props;
+const path = Astro.url.pathname.replace(/\/?$/, "/");
+---
+
+<header class="flex flex-wrap items-center justify-between gap-3 py-6 sm:py-9">
+  <a href="/" aria-label={`${site.name} home`} class="font-heading text-3xl font-bold tracking-tight focus-visible:outline-accent">
+    {site.initials}<span class="text-accent">.</span>
+  </a>
+  {showNavigation && (
+    <nav aria-label="Primary" class="order-last w-full md:order-none md:w-auto">
+      <ul class="flex flex-wrap gap-x-5 text-sm font-medium text-muted">
+        {navigationItems.map(({ href, title }) => (
+          <li>
+            <a href={href}
+              aria-current={path === href ? "page" : path.startsWith(href) ? "location" : undefined}
+              class="inline-flex min-h-11 items-center hover:text-foreground focus-visible:outline-accent aria-[current]:text-accent aria-[current]:underline underline-offset-8">
+              {title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )}
+  <ThemeSwitcher />
+</header>

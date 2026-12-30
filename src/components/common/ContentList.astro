@@ -1,0 +1,23 @@
+---
+import { visibleEntries } from "../../config/content";
+
+interface Props {
+  section: "writing";
+}
+
+const { section } = Astro.props;
+const entries = await visibleEntries(section);
+---
+
+{entries.length ? (
+  <ul class="divide-y divide-border">
+    {entries.map(({ entry, unpublished }) => (
+      <li class="py-4">
+        <a href={`/${section}/${entry.id}/`} class="font-heading text-xl font-medium hover:text-accent focus-visible:outline-accent">
+          {entry.data.title}
+        </a>
+        {unpublished && <strong class="ml-2 font-mono text-sm text-accent">Draft</strong>}
+      </li>
+    ))}
+  </ul>
+) : <slot />}

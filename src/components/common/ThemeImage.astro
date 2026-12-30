@@ -1,0 +1,32 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  light: ImageMetadata;
+  dark: ImageMetadata;
+  alt: string;
+  caption?: string;
+}
+
+const { light, dark, alt, caption } = Astro.props;
+---
+
+<figure>
+  <div class="illustration" style={{ aspectRatio: `${light.width} / ${light.height}` }}>
+    <Image src={light} alt={alt} class="light h-full w-full object-contain" />
+    <Image src={dark} alt={alt} class="dark h-full w-full object-contain" />
+  </div>
+  {caption && <figcaption class="mt-3 text-center text-sm text-muted">{caption}</figcaption>}
+</figure>
+
+<style>
+  .illustration :global(.dark),
+  :global(html[data-theme="dark"]) .illustration :global(.light) {
+    display: none;
+  }
+
+  :global(html[data-theme="dark"]) .illustration :global(.dark) {
+    display: block;
+  }
+</style>

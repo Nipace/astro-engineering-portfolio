@@ -1,0 +1,35 @@
+---
+import { navigationItems } from "../../config/navigation";
+import IndexItem from "./IndexItem.astro";
+---
+
+<nav aria-labelledby="index-title" data-engineering-index>
+  <h2 id="index-title" class="sr-only">
+    Engineering Index
+  </h2>
+  <ol class="border-b border-border">
+    {navigationItems.map(item => (
+      <IndexItem item={item} expanded={item.id === "projects"} />
+    ))}
+  </ol>
+</nav>
+
+<script>
+  const rows = document.querySelectorAll<HTMLElement>("[data-engineering-index] li");
+
+  function preview(selected: HTMLElement) {
+    for (const row of rows) {
+      const expanded = row === selected;
+      row.querySelector("button")?.setAttribute("aria-expanded", String(expanded));
+      row.querySelector("[data-preview]")?.setAttribute("aria-hidden", String(!expanded));
+    }
+  }
+
+  for (const row of rows) {
+    row.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "mouse" && !document.querySelector("[data-engineering-index] a:focus-visible")) preview(row);
+    });
+    row.addEventListener("focusin", () => preview(row));
+    row.querySelector("button")?.addEventListener("click", () => preview(row));
+  }
+</script>

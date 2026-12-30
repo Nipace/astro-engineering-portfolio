@@ -1,0 +1,15 @@
+@import "tailwindcss";
+@import "./theme.css";
+@import "./typography.css";
+
+@theme inline {
+  --color-background: var(--site-background);
+  --color-surface: var(--site-surface);
+  --color-border: var(--site-border);
+  --color-foreground: var(--site-text);
+  --color-muted: var(--site-text-muted);
+  --color-accent: var(--site-accent);
+  --font-heading: var(--site-font-heading);
+  --font-body: var(--site-font-body);
+  --font-mono: var(--site-font-mono);
+}

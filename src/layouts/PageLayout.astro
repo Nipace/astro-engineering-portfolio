@@ -1,0 +1,25 @@
+---
+import { site } from "../config/site";
+import BaseLayout from "./BaseLayout.astro";
+import Header from "../components/common/Header.astro";
+import Footer from "../components/common/Footer.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+  wide?: boolean;
+}
+
+const { title, description, wide = false } = Astro.props;
+---
+
+<BaseLayout title={`${title} — ${site.name}`} description={description}>
+  <div class="mx-auto flex min-h-svh max-w-6xl flex-col px-5 sm:px-10">
+    <Header showNavigation />
+    <main class:list={["mx-auto w-full min-w-0 flex-1 py-10 wrap-anywhere sm:py-16", wide ? "max-w-5xl" : "max-w-3xl"]}>
+      <h1 class="mb-8 tracking-tight">{title}</h1>
+      <slot />
+    </main>
+    <Footer />
+  </div>
+</BaseLayout>

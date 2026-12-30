@@ -1,0 +1,63 @@
+---
+import type { ThemePreference } from "../../types/theme";
+
+interface ThemeOption {
+  value: ThemePreference;
+  label: string;
+}
+
+const options: ThemeOption[] = [
+  { value: "light", label: "Light" },
+  { value: "dark", label: "Dark" },
+  { value: "system", label: "System" },
+];
+---
+
+<div class="inline-flex gap-0.5 rounded-full border border-border bg-surface p-0.5" data-theme-switcher role="group" aria-label="Color theme">
+  {options.map(({ value, label }) => (
+    <button
+      type="button"
+      data-theme-preference={value}
+      aria-pressed="false"
+      class="cursor-pointer rounded-full min-h-8 px-2.5 py-1 text-xs font-medium text-muted hover:text-foreground aria-pressed:bg-accent aria-pressed:text-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+    >
+      {label}
+    </button>
+  ))}
+</div>
+
+<script>
+  import {
+    getThemePreference,
+    setThemePreference,
+    THEME_PREFERENCE_CHANGE_EVENT,
+  } from "../../scripts/theme";
+
+  const buttons = document.querySelectorAll<HTMLButtonElement>(
+    "[data-theme-switcher] button[data-theme-preference]",
+  );
+  const controller = new AbortController();
+  const { signal } = controller;
+
+  function syncButtons() {
+    const preference = getThemePreference();
+    for (const button of buttons) {
+      button.setAttribute("aria-pressed", String(button.dataset.themePreference === preference));
+    }
+  }
+
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      const value = button.dataset.themePreference;
+      if (value === "light" || value === "dark" || value === "system") {
+        setThemePreference(value);
+      }
+    }, { signal });
+  }
+
+  syncButtons();
+  document.addEventListener(THEME_PREFERENCE_CHANGE_EVENT, syncButtons, { signal });
+  window.addEventListener("pagehide", (event) => {
+    if (!event.persisted) controller.abort();
+  }, { signal });
+</script>

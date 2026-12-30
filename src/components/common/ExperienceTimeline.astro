@@ -1,0 +1,28 @@
+---
+import type { Experience } from "../../types/experience";
+
+interface Props {
+  entries: Experience[];
+}
+
+const { entries } = Astro.props;
+---
+
+<ol class="ml-1.5 border-l border-border">
+  {entries.map(({ role, company, location, start, end, highlights }) => (
+    <li class="relative pl-6 pb-10 last:pb-0 sm:pl-8">
+      <span aria-hidden="true" class:list={[
+        "absolute top-2 -left-1.5 size-3 border-2 border-accent",
+        end ? "bg-background" : "bg-accent",
+      ]} />
+      <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-5">
+        <h3>{role}</h3>
+        <p class="font-mono text-sm text-muted">{start} – {end ?? "Present"}</p>
+      </div>
+      <p class="mt-2 font-mono text-sm text-accent">{company} · {location}</p>
+      <ul class="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-muted">
+        {highlights.map(highlight => <li>{highlight}</li>)}
+      </ul>
+    </li>
+  ))}
+</ol>

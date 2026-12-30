@@ -1,0 +1,19 @@
+---
+import { site } from "../config/site";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/common/Header.astro";
+import Footer from "../components/common/Footer.astro";
+import Hero from "../components/home/Hero.astro";
+import EngineeringIndex from "../components/home/EngineeringIndex.astro";
+---
+
+<BaseLayout title={`${site.name} — ${site.designation}`}>
+  <div class="mx-auto flex min-h-svh max-w-6xl flex-col px-5 sm:px-10">
+    <Header />
+    <main class="grid flex-1 content-center items-center gap-12 py-10 sm:py-14 lg:grid-cols-[4fr_5fr] lg:gap-20">
+      <Hero />
+      <EngineeringIndex />
+    </main>
+    <Footer />
+  </div>
+</BaseLayout>

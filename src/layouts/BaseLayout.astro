@@ -1,0 +1,55 @@
+---
+import { site } from "../config/site";
+import "../styles/global.css";
+import { DEFAULT_THEME, THEME_STORAGE_KEY } from "../scripts/theme";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description: pageDescription } = Astro.props;
+const description = pageDescription?.trim() || site.seo.description;
+---
+
+<!doctype html>
+<html lang={site.language}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+
+    {description && (
+      <meta name="description" content={description} />
+    )}
+
+    <script is:inline define:vars={{ DEFAULT_THEME, THEME_STORAGE_KEY }}>
+      // Mirror getThemePreference and resolveTheme before deferred scripts run.
+      let preference = DEFAULT_THEME;
+      try {
+        const stored = localStorage.getItem(THEME_STORAGE_KEY);
+        if (stored === "light" || stored === "dark") preference = stored;
+      } catch {
+        // Use System when storage is blocked.
+      }
+      document.documentElement.dataset.theme = preference === "system"
+        ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+        : preference;
+    </script>
+  </head>
+
+  <body class="bg-background text-foreground">
+    <slot />
+
+    <script>
+      import { initializeTheme } from "../scripts/theme";
+
+      const cleanup = initializeTheme();
+      window.addEventListener("pagehide", (event) => {
+        if (!event.persisted) cleanup();
+      });
+    </script>
+  </body>
+</html>

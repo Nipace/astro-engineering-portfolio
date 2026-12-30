@@ -1,0 +1,49 @@
+:root {
+    --site-font-heading: "Space Grotesk", sans-serif;
+    --site-font-body: "Inter", sans-serif;
+    --site-font-mono: "JetBrains Mono", monospace;
+}
+
+@font-face {
+    font-family: "Space Grotesk";
+    src: url("/fonts/space-grotesk/variable.woff2") format("woff2");
+    font-weight: 300 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Inter";
+    src: url("/fonts/inter/variable.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "JetBrains Mono";
+    src: url("/fonts/jetbrains-mono/variable.woff2") format("woff2");
+    font-weight: 100 800;
+    font-display: swap;
+}
+
+@layer base {
+    body {
+        font-family: var(--site-font-body);
+        line-height: 1.6;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: var(--site-font-heading);
+        font-weight: 600;
+        line-height: 1.25;
+        text-wrap: balance;
+    }
+
+    h1 { font-size: clamp(2rem, 5vw, 2.75rem); }
+    h2 { font-size: 1.75rem; }
+    h3 { font-size: 1.375rem; }
+    h4 { font-size: 1.125rem; }
+
+    code, pre, kbd, samp {
+        font-family: var(--site-font-mono);
+    }
+}

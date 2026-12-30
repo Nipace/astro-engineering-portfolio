@@ -1,0 +1,114 @@
+---
+import { render } from "astro:content";
+import { visibleEntries } from "../config/content";
+import PageLayout from "../layouts/PageLayout.astro";
+
+const projects = await visibleEntries("projects");
+---
+
+<PageLayout title="Projects" wide>
+  {projects.length === 0 && (
+    <p class="text-muted">No projects are listed yet.</p>
+  )}
+  <div class="divide-y divide-border">
+    {projects.map(async ({ entry, unpublished }, index) => {
+      // const preview = import.meta.env.DEV && unpublished ? projectPreviews[entry.id] : undefined;
+      const {
+        title,
+        status,
+        description,
+        technologies,
+        approach,
+        repository,
+        demo,
+        screenshots,
+      } = entry.data;
+      // The project templates contain headings and editorial comments before any prose is supplied.
+      const hasBody = entry.body
+        ?.replace(/<!--[\s\S]*?-->|^## .+$/gm, "")
+        .trim();
+      const Content = hasBody ? (await render(entry)).Content : null;
+
+      return (
+        <article class="space-y-5 py-12 first:pt-0" aria-labelledby={entry.id}>
+          <header class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+            <h2 id={entry.id}>
+              <span class="mr-3 font-mono text-sm font-medium text-accent">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              {title}
+            </h2>
+            {status && (
+              <span class="font-mono text-sm text-muted">{status}</span>
+            )}
+            {unpublished && (
+              <strong class="font-mono text-sm text-accent">Draft</strong>
+            )}
+          </header>
+          {description && (
+            <p class="max-w-3xl leading-7 text-muted">{description}</p>
+          )}
+          {technologies && technologies.length > 0 && (
+            <p class="font-mono text-sm text-muted">
+              {technologies.join(" · ")}
+            </p>
+          )}
+          {screenshots?.map(
+            ({ src, alt }) =>
+              src &&
+              alt && (
+                <img
+                  src={src}
+                  alt={alt}
+                  loading="lazy"
+                  class="h-auto max-w-full"
+                />
+              ),
+          )}
+          {!Content && approach && (
+            <div class="max-w-3xl">
+              <h3 class="mb-2 text-lg">Engineering approach</h3>
+              <p class="leading-7 text-muted">{approach}</p>
+            </div>
+          )}
+          {Content && (
+            <div class="project-body max-w-3xl space-y-3 leading-relaxed">
+              <Content />
+            </div>
+          )}
+          {(repository || demo) && (
+            <div class="flex flex-wrap gap-x-6 text-sm font-medium text-accent underline underline-offset-4">
+              {repository && <a href={repository}>Repository</a>}
+              {demo && <a href={demo}>Demo</a>}
+            </div>
+          )}
+        </article>
+      );
+    })}
+  </div>
+</PageLayout>
+
+<style>
+  .project-body :global(h2) {
+    margin-top: 1.5rem;
+    font-size: 1.125rem;
+  }
+
+  .project-body :global(h2:is(:last-child, :has(+ h2))) {
+    display: none;
+  }
+
+  .project-body :global(:is(ul, ol)) {
+    padding-inline-start: 1.5rem;
+    list-style: revert;
+  }
+
+  .project-body :global(a) {
+    color: var(--site-accent);
+    text-decoration: underline;
+  }
+
+  .project-body :global(pre) {
+    overflow-x: auto;
+  }
+</style>
