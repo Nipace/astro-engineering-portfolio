@@ -1,5 +1,7 @@
 # astro-engineering-portfolio
 
+**[Live Demo](https://astro-engineering-portfolio.pages.dev/)**
+
 A minimal, content-first portfolio template for software engineers, researchers and technical writers, built with Astro, TypeScript, Tailwind CSS and MDX.
 
 Use the homepage to introduce your work, then give readers a place to explore engineering decisions, technical articles and research publications. The included Alex Morgan profile and projects are fictional examples. Replace them before publishing your own portfolio.
@@ -240,7 +242,7 @@ Publish the contents of `dist/` at the domain root. Navigation, article links, f
 
 ## Demo
 
-<!-- Insert the verified public demo link after deployment. -->
+[Open the live portfolio](https://astro-engineering-portfolio.pages.dev/)
 
 ## Screenshots
 
